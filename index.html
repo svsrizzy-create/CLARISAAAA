@@ -1,426 +1,953 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clarissa Beach Condo — Condo MapHub Live</title>
+<meta name="theme-color" content="#090817">
+<title>CASUAL — CONDO MAPS BY JACO X TOKITO</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    font-family:'Inter',sans-serif;
-    background:#04070f;color:#eaf0ff;overflow-x:hidden;
-  }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
-  /* ===== BEACH NIGHT SKY ===== */
-  #sky{
-    position:fixed;inset:0;z-index:0;
-    background:
-      radial-gradient(ellipse at 50% -10%, #1b2a5e 0%, #0a1030 40%, #04070f 75%),
-      radial-gradient(ellipse at 80% 110%, #2a1b52 0%, transparent 55%),
-      linear-gradient(180deg, #060a1a 0%, #0a1230 45%, #0d1a3a 65%, #1a2a4a 100%);
-  }
-  /* stars */
-  #stars,#stars2,#stars3{
-    position:fixed;inset:0;z-index:1;pointer-events:none;background-repeat:repeat;
-  }
-  #stars{animation:drift 240s linear infinite;}
-  #stars2{animation:drift 360s linear infinite;opacity:.7;}
-  #stars3{animation:drift 500s linear infinite;opacity:.5;}
-  @keyframes drift{from{background-position:0 0;}to{background-position:-2000px 1000px;}}
+:root {
+  --bg:#090817;
+  --panel:#111027;
+  --purple:#a855f7;
+  --blue:#6478ff;
+  --white:#f6f4ff;
+  --muted:#9997b5;
+}
 
-  .moon{
-    position:fixed;top:7%;right:10%;width:120px;height:120px;z-index:1;
-    border-radius:50%;
-    background:radial-gradient(circle at 35% 35%, #fffdf5, #d9dcea 55%, #a9b0c9 100%);
-    box-shadow:0 0 60px 18px rgba(200,215,255,.28), 0 0 160px 60px rgba(120,150,255,.14);
-    animation:moonGlow 6s ease-in-out infinite alternate;
-  }
-  @keyframes moonGlow{
-    from{box-shadow:0 0 60px 18px rgba(200,215,255,.24), 0 0 160px 60px rgba(120,150,255,.10);}
-    to{box-shadow:0 0 80px 26px rgba(200,215,255,.34), 0 0 190px 80px rgba(120,150,255,.18);}
-  }
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
 
-  /* ===== SEA & BEACH ===== */
-  .sea{
-    position:fixed;bottom:0;left:0;right:0;height:38vh;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg, rgba(20,50,90,.0) 0%, #0a1a3a 30%, #061228 70%, #040a18 100%);
-  }
-  .waves{
-    position:fixed;bottom:0;left:0;right:0;height:38vh;z-index:2;pointer-events:none;overflow:hidden;
-  }
-  .wave{
-    position:absolute;bottom:0;left:-50%;width:200%;height:100px;
-    background:radial-gradient(ellipse at 50% 100%, rgba(120,180,255,.18), transparent 70%);
-    border-radius:50% 50% 0 0;
-    animation:waveMove 12s ease-in-out infinite;
-  }
-  .wave:nth-child(2){bottom:8px;opacity:.6;animation-duration:16s;animation-delay:-3s;}
-  .wave:nth-child(3){bottom:16px;opacity:.4;animation-duration:20s;animation-delay:-6s;}
-  @keyframes waveMove{
-    0%,100%{transform:translateX(-3%) scaleY(1);}
-    50%{transform:translateX(3%) scaleY(1.15);}
-  }
-  .beach{
-    position:fixed;bottom:0;left:0;right:0;height:16vh;z-index:2;pointer-events:none;
-    background:linear-gradient(180deg, #1a1410 0%, #0d0a08 60%, #06040a 100%);
-  }
-  .beach::before{
-    content:'';position:absolute;top:0;left:0;right:0;height:2px;
-    background:linear-gradient(90deg,transparent,rgba(200,180,140,.25),transparent);
-  }
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background:
+    radial-gradient(ellipse at 15% 15%,#56249b55,transparent 40%),
+    radial-gradient(ellipse at 85% 45%,#254bba44,transparent 40%),
+    radial-gradient(ellipse at 50% 100%,#7625a833,transparent 45%),
+    #090817;
+}
 
-  /* palm trees silhouette */
-  .palm{
-    position:fixed;bottom:14vh;z-index:3;pointer-events:none;
-    width:clamp(120px,16vw,220px);height:auto;opacity:.85;
-    filter:drop-shadow(0 0 20px rgba(0,0,0,.6));
-  }
-  .palm.left{left:-30px;transform:scaleX(-1);}
-  .palm.right{right:-30px;}
-  .palm .trunk{
-    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-    width:10px;height:70%;background:linear-gradient(180deg,#1a1208,#0d0a05);
-    border-radius:4px;
-  }
-  .palm .leaf{
-    position:absolute;top:0;left:50%;width:100%;height:55%;
-    background:
-      radial-gradient(ellipse 40% 20% at 20% 50%, #0d1a0d 60%, transparent 61%),
-      radial-gradient(ellipse 40% 20% at 80% 50%, #0d1a0d 60%, transparent 61%),
-      radial-gradient(ellipse 50% 22% at 50% 30%, #0f1f0f 60%, transparent 61%);
-    transform:translateX(-50%);
-    filter:blur(.3px);
-  }
+#particles {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+}
 
-  /* campfire glow */
-  .campfire{
-    position:fixed;bottom:8vh;left:50%;transform:translateX(-50%);
-    width:200px;height:120px;z-index:3;pointer-events:none;
-  }
-  .fire-glow{
-    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-    width:160px;height:80px;border-radius:50%;
-    background:radial-gradient(ellipse, rgba(255,150,50,.4), transparent 70%);
-    filter:blur(20px);animation:fireFlicker 1.2s ease-in-out infinite alternate;
-  }
-  @keyframes fireFlicker{
-    from{opacity:.6;transform:translateX(-50%) scale(1);}
-    to{opacity:1;transform:translateX(-50%) scale(1.1);}
-  }
-  .fire{
-    position:absolute;bottom:0;left:50%;transform:translateX(-50%);
-    width:20px;height:36px;
-    background:linear-gradient(180deg,#ffcc66,#ff6b2b 60%,transparent);
-    border-radius:50% 50% 40% 40%;
-    filter:blur(1px);animation:flame 0.8s ease-in-out infinite alternate;
-  }
-  @keyframes flame{
-    from{transform:translateX(-50%) scaleY(1) scaleX(1);}
-    to{transform:translateX(-50%) scaleY(1.15) scaleX(.9);}
-  }
+.particle {
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#c6a7ff;
+  opacity:.5;
+  animation:float 7s infinite ease-in-out;
+}
 
-  /* ===== LAYOUT ===== */
-  .wrap{
-    position:relative;z-index:5;min-height:100vh;
-    display:flex;flex-direction:column;
-    padding:26px clamp(18px,5vw,64px) 40px;
-  }
+@keyframes float {
+  0%,100% {transform:translateY(0);opacity:.2}
+  50% {transform:translateY(-35px);opacity:.8}
+}
 
-  nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-  .brand{display:flex;align-items:center;gap:12px;}
-  .logo{
-    width:44px;height:44px;border-radius:14px;
-    background:linear-gradient(145deg,#ff9ede,#8a5cff 60%,#3d5afe);
-    display:grid;place-items:center;font-size:22px;
-    box-shadow:0 0 22px rgba(140,120,255,.55), inset 0 0 12px rgba(255,255,255,.25);
-  }
-  .brand h1{
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(20px,2.6vw,26px);font-weight:700;letter-spacing:.5px;
-    background:linear-gradient(90deg,#fff,#b9c8ff 60%,#ff9ede);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .brand small{display:block;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8fa0d8;font-weight:400;}
+/* LOADING */
 
-  .nav-links{display:flex;gap:8px;flex-wrap:wrap;}
-  .nav-links a{
-    color:#c7d2f5;text-decoration:none;font-size:13px;font-weight:500;
-    padding:9px 16px;border-radius:999px;
-    border:1px solid rgba(150,170,255,.18);
-    background:rgba(120,140,255,.06);backdrop-filter:blur(8px);transition:.25s;
-  }
-  .nav-links a:hover{background:rgba(120,140,255,.18);border-color:rgba(160,180,255,.45);transform:translateY(-2px);}
+#loader {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#080713;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .8s,visibility .8s;
+}
 
-  .hero{
-    margin-top:clamp(34px,6vh,64px);
-    display:grid;grid-template-columns:1.1fr .9fr;
-    gap:clamp(24px,4vw,56px);align-items:center;
-  }
-  @media(max-width:900px){.hero{grid-template-columns:1fr;}}
+#loader.hide {
+  opacity:0;
+  visibility:hidden;
+}
 
-  .hero-text .tag{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
-    color:#9fb2ff;padding:7px 14px;border-radius:999px;
-    border:1px solid rgba(140,160,255,.25);background:rgba(90,110,255,.08);
-    margin-bottom:22px;
-  }
-  .live-dot{width:7px;height:7px;border-radius:50%;background:#4dffb0;box-shadow:0 0 10px #4dffb0;animation:pulse 1.6s infinite;}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.loader-image {
+  width:125px;
+  height:125px;
+  border-radius:25px;
+  object-fit:cover;
+  box-shadow:0 0 40px #a855f788;
+  animation:pulse 2s infinite;
+}
 
-  .hero h2{
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(38px,6vw,70px);line-height:1.05;font-weight:700;letter-spacing:-.5px;
-    background:linear-gradient(120deg,#ffffff 20%,#b7c8ff 55%,#ff9ede 95%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p.sub{margin-top:18px;color:#9fb0dd;font-size:clamp(13px,1.4vw,15.5px);line-height:1.7;max-width:520px;font-weight:300;}
+@keyframes pulse {
+  50% {transform:scale(1.06);box-shadow:0 0 65px #a855f7}
+}
 
-  .cta-row{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+.loader-title {
+  font-family:Orbitron;
+  font-size:22px;
+  font-weight:900;
+  margin-top:25px;
+  letter-spacing:3px;
+}
 
-  .btn-join{
-    position:relative;display:inline-flex;align-items:center;gap:10px;
-    padding:15px 34px;border-radius:999px;border:none;cursor:pointer;
-    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:.4px;
-    color:#0a0d1c;
-    background:linear-gradient(100deg,#a8bcff,#e6ecff 45%,#ffc2e8);
-    box-shadow:0 8px 30px rgba(140,160,255,.35), inset 0 0 0 1px rgba(255,255,255,.5);
-    transition:.28s cubic-bezier(.2,.8,.3,1);text-decoration:none;
-  }
-  .btn-join:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 44px rgba(160,180,255,.55), inset 0 0 0 1px rgba(255,255,255,.8);}
-  .btn-join:active{transform:translateY(-1px) scale(.99);}
-  .btn-join svg{width:17px;height:17px;}
+.loader-sub {
+  color:#a49bbd;
+  font-size:11px;
+  margin-top:12px;
+  letter-spacing:3px;
+}
 
-  .btn-ghost{
-    padding:15px 28px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;
-    color:#c9d5ff;text-decoration:none;
-    border:1px solid rgba(150,170,255,.28);background:rgba(120,140,255,.07);
-    backdrop-filter:blur(10px);transition:.25s;
-  }
-  .btn-ghost:hover{background:rgba(120,140,255,.16);border-color:rgba(170,190,255,.5);transform:translateY(-2px);}
+.loader-bar {
+  width:180px;
+  height:4px;
+  background:#27213e;
+  border-radius:20px;
+  margin-top:25px;
+  overflow:hidden;
+}
 
-  .video-card{
-    position:relative;border-radius:26px;overflow:hidden;
-    border:1px solid rgba(160,180,255,.22);
-    background:rgba(10,16,40,.55);backdrop-filter:blur(14px);
-    box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(90,110,255,.12);
-    aspect-ratio:16/10;
-  }
-  .video-card video{width:100%;height:100%;object-fit:cover;display:block;}
-  .video-card::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px rgba(5,8,22,.7);border-radius:26px;}
-  .video-badge{
-    position:absolute;top:14px;left:14px;z-index:3;
-    display:flex;align-items:center;gap:7px;
-    font-size:10.5px;letter-spacing:2px;text-transform:uppercase;
-    padding:6px 12px;border-radius:999px;color:#dbe4ff;
-    background:rgba(8,12,30,.65);border:1px solid rgba(160,180,255,.3);
-    backdrop-filter:blur(8px);
-  }
+.loader-progress {
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#8b5cf6,#55b7ff);
+  animation:loading 2.2s forwards;
+}
 
-  .stats{
-    margin-top:clamp(40px,7vh,72px);
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;
-  }
-  .stat{
-    padding:22px 24px;border-radius:20px;
-    border:1px solid rgba(150,170,255,.16);
-    background:linear-gradient(160deg,rgba(30,40,90,.45),rgba(12,16,40,.5));
-    backdrop-filter:blur(12px);transition:.3s;
-  }
-  .stat:hover{border-color:rgba(170,190,255,.4);transform:translateY(-4px);box-shadow:0 16px 40px rgba(70,90,220,.22);}
-  .stat .num{
-    font-family:'Cormorant Garamond',serif;
-    font-size:clamp(28px,3.4vw,40px);font-weight:700;
-    background:linear-gradient(120deg,#fff,#b7c8ff,#ff9ede);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .stat .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8394c7;margin-top:6px;}
+@keyframes loading {
+  to {width:100%}
+}
 
-  .section-title{
-    margin-top:clamp(46px,8vh,84px);
-    display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  }
-  .section-title h3{
-    font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,34px);font-weight:700;
-    background:linear-gradient(90deg,#fff,#b9c8ff);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .section-title span{font-size:12px;color:#8394c7;letter-spacing:1.5px;}
+/* NAVBAR */
 
-  .players{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
-  .player{
-    display:flex;align-items:center;gap:12px;
-    padding:13px 16px;border-radius:16px;
-    border:1px solid rgba(140,160,255,.12);
-    background:rgba(14,20,48,.5);backdrop-filter:blur(10px);transition:.25s;
-  }
-  .player:hover{border-color:rgba(170,190,255,.35);background:rgba(24,32,72,.6);}
-  .avatar{
-    width:38px;height:38px;border-radius:12px;flex-shrink:0;
-    display:grid;place-items:center;font-size:15px;font-weight:700;color:#0b0f22;
-    background:linear-gradient(145deg,var(--c1),var(--c2));
-  }
-  .p-info{overflow:hidden;}
-  .p-name{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .p-status{font-size:10.5px;color:#6ee7a8;display:flex;align-items:center;gap:5px;margin-top:2px;}
-  .p-status .dot{width:6px;height:6px;border-radius:50%;background:#6ee7a8;box-shadow:0 0 8px #6ee7a8;}
+nav {
+  position:sticky;
+  top:0;
+  z-index:100;
+  height:72px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#090817d9;
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+}
 
-  footer{
-    margin-top:70px;padding-top:26px;
-    border-top:1px solid rgba(140,160,255,.12);
-    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-    font-size:11.5px;color:#6b7ba8;letter-spacing:.5px;
-  }
-  footer a{color:#9fb2ff;text-decoration:none;}
-  footer a:hover{text-decoration:underline;}
+.logo {
+  font-family:Orbitron;
+  font-weight:900;
+  font-size:17px;
+  letter-spacing:1px;
+}
 
-  ::-webkit-scrollbar{width:9px;}
-  ::-webkit-scrollbar-track{background:#04070f;}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(#3d5afe,#8a5cff);border-radius:99px;}
+.logo span {
+  color:#a855f7;
+}
+
+.nav-status {
+  font-size:10px;
+  color:#a7f3d0;
+  letter-spacing:2px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  background:#4ade80;
+  border-radius:50%;
+  box-shadow:0 0 12px #4ade80;
+  animation:blink 1.2s infinite;
+}
+
+@keyframes blink {
+  50% {opacity:.3}
+}
+
+/* HERO */
+
+.hero {
+  max-width:1200px;
+  margin:auto;
+  padding:65px 7% 35px;
+}
+
+.eyebrow {
+  color:#b98aff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-family:Orbitron;
+  font-size:clamp(35px,7vw,72px);
+  font-weight:900;
+  line-height:1.15;
+  letter-spacing:-2px;
+}
+
+.gradient {
+  background:linear-gradient(100deg,#b76aff,#758bff,#f0a4ff);
+  -webkit-background-clip:text;
+  color:transparent;
+  background-clip:text;
+}
+
+.typing {
+  display:inline-block;
+  border-right:3px solid #b76aff;
+  padding-right:5px;
+  animation:cursor .8s infinite;
+}
+
+@keyframes cursor {
+  50% {border-color:transparent}
+}
+
+.hero-desc {
+  max-width:520px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-top:22px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:27px;
+}
+
+.btn {
+  border:none;
+  text-decoration:none;
+  cursor:pointer;
+  border-radius:9px;
+  padding:14px 22px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.25s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.btn-primary {
+  color:white;
+  background:linear-gradient(110deg,#873ff1,#536dff);
+  box-shadow:0 5px 25px #804bff55;
+}
+
+.btn-secondary {
+  background:#ffffff0b;
+  border:1px solid #ffffff22;
+  color:white;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.2);
+}
+
+/* STATS */
+
+.stats {
+  max-width:1200px;
+  padding:10px 7%;
+  margin:20px auto 35px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.stat {
+  padding:22px 15px;
+  background:linear-gradient(140deg,#ffffff0c,#ffffff04);
+  border:1px solid #ffffff13;
+  border-radius:13px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-family:Orbitron;
+  font-size:clamp(17px,3vw,25px);
+  color:#c59aff;
+}
+
+.stat small {
+  display:block;
+  margin-top:9px;
+  font-size:9px;
+  color:#aaa5c4;
+  letter-spacing:1.5px;
+}
+
+/* VIDEO */
+
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:35px 7%;
+}
+
+.section-heading {
+  margin-bottom:22px;
+}
+
+.section-heading small {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#ae7aff;
+  font-weight:800;
+}
+
+.section-heading h2 {
+  font-family:Orbitron;
+  font-size:23px;
+  margin-top:10px;
+}
+
+.video-box {
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-radius:17px;
+  border:1px solid #a855f755;
+  background:#111027;
+  box-shadow:0 15px 60px #0008;
+}
+
+.video-box video {
+  width:100%;
+  max-height:490px;
+  display:block;
+  object-fit:cover;
+  background:#080713;
+}
+
+.video-label {
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#100d20cc;
+  border:1px solid #ffffff22;
+  border-radius:6px;
+  padding:9px 13px;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.video-bottom {
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.video-bottom h3 {
+  font-size:14px;
+}
+
+.video-bottom p {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:6px;
+}
+
+/* GAME CARDS */
+
+.game-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.game-card {
+  position:relative;
+  background:linear-gradient(145deg,#17142d,#0f0e20);
+  border:1px solid #ffffff15;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.game-card:hover {
+  transform:translateY(-6px);
+  border-color:#a855f7aa;
+  box-shadow:0 15px 40px #8b5cf722;
+}
+
+.game-preview {
+  height:150px;
+  overflow:hidden;
+  position:relative;
+  background:
+    radial-gradient(circle at 50% 30%,#7543b9,#1b1741 55%,#090817);
+}
+
+.game-preview video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.75;
+}
+
+.game-number {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#080713c9;
+  padding:7px 10px;
+  border-radius:6px;
+  font-family:Orbitron;
+  font-size:10px;
+}
+
+.game-info {
+  padding:16px;
+}
+
+.game-info h3 {
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.game-info p {
+  font-size:10px;
+  color:#9692b0;
+  line-height:1.7;
+  min-height:33px;
+}
+
+.game-status {
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+  margin-top:17px;
+  font-size:9px;
+  color:#b8b2d0;
+}
+
+.player-bar {
+  width:100%;
+  height:5px;
+  background:#29233d;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:9px;
+}
+
+.player-fill {
+  width:30%;
+  height:100%;
+  background:linear-gradient(90deg,#a855f7,#55aaff);
+  transition:width .6s;
+}
+
+.game-counts {
+  display:flex;
+  justify-content:space-between;
+  margin-top:13px;
+  font-size:10px;
+  color:#aaa5c4;
+}
+
+.join-game {
+  display:block;
+  text-align:center;
+  width:100%;
+  margin-top:17px;
+  background:linear-gradient(100deg,#843ff1,#526bff);
+  padding:12px;
+  border-radius:7px;
+  color:white;
+  text-decoration:none;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+.join-game:hover {
+  filter:brightness(1.25);
+  transform:scale(1.02);
+}
+
+/* DONATE */
+
+.donate {
+  max-width:1200px;
+  padding:30px 7%;
+  margin:30px auto 60px;
+}
+
+.donate-inner {
+  padding:28px;
+  border:1px solid #a855f744;
+  border-radius:15px;
+  background:linear-gradient(120deg,#34145b77,#15245477);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.donate small {
+  color:#c09bff;
+  letter-spacing:2px;
+  font-size:9px;
+}
+
+.donate h2 {
+  font-family:Orbitron;
+  font-size:20px;
+  margin-top:9px;
+}
+
+.donate strong {
+  font-family:Orbitron;
+  font-size:25px;
+  color:#d4a4ff;
+}
+
+/* FOOTER */
+
+footer {
+  border-top:1px solid #ffffff15;
+  text-align:center;
+  padding:30px 15px;
+  color:#77738f;
+  font-size:10px;
+  line-height:2;
+  letter-spacing:1px;
+}
+
+footer b {
+  color:#c29aff;
+}
+
+/* CLICK EFFECT */
+
+.click-text {
+  position:fixed;
+  pointer-events:none;
+  z-index:999;
+  font-family:Orbitron;
+  font-weight:900;
+  font-size:15px;
+  color:#d4a6ff;
+  text-shadow:0 0 15px #a855f7;
+  animation:clickPop .9s forwards;
+}
+
+@keyframes clickPop {
+  0% {opacity:1;transform:translateY(0) scale(.5)}
+  100% {opacity:0;transform:translateY(-70px) scale(1.5)}
+}
+
+@media(max-width:850px) {
+  .game-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:550px) {
+  nav {padding:0 5%;height:62px}
+  .logo {font-size:13px}
+  .hero {padding:50px 6% 25px}
+  .stats {padding:10px 5%;gap:7px}
+  .stat {padding:17px 5px}
+  .stat small {font-size:8px;letter-spacing:.5px}
+  .section {padding:30px 5%}
+  .game-grid {grid-template-columns:1fr}
+  .game-preview {height:180px}
+  .donate {padding:20px 5%}
+}
 </style>
 </head>
+
 <body>
 
-<div id="sky"></div>
-<div id="stars"></div>
-<div id="stars2"></div>
-<div id="stars3"></div>
-<div class="moon"></div>
-
-<!-- SEA & BEACH -->
-<div class="sea"></div>
-<div class="waves">
-  <div class="wave"></div>
-  <div class="wave"></div>
-  <div class="wave"></div>
-</div>
-<div class="beach"></div>
-
-<!-- PALM TREES -->
-<div class="palm left">
-  <div class="leaf"></div>
-  <div class="trunk"></div>
-</div>
-<div class="palm right">
-  <div class="leaf"></div>
-  <div class="trunk"></div>
-</div>
-
-<!-- CAMPFIRE -->
-<div class="campfire">
-  <div class="fire-glow"></div>
-  <div class="fire"></div>
-</div>
-
-<div class="wrap">
-
-  <nav>
-    <div class="brand">
-      <div class="logo">🌴</div>
-      <div>
-        <h1>Clarissa Beach Condo</h1>
-        <small>Condo MapHub Live</small>
-      </div>
-    </div>
-    <div class="nav-links">
-      <a href="#video">Video</a>
-      <a href="#players">Pemain</a>
-      <a href="https://www.roblox.com.ss/games/139745773615455/Untitled-Cons-Game-NEW?privateServerLinkCode=74879140811837893599703302162489" target="_blank" rel="noopener">Server</a>
-    </div>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-text">
-      <div class="tag"><span class="live-dot"></span> Live • 1.000 Pemain Aktif</div>
-      <h2>Clarissa<br>Beach Condo</h2>
-      <p class="sub">
-        Pantai malam yang tenang, ombak lembut, dan langit berbintang. Bergabunglah
-        dengan ribuan pemain aktif di server Condo MapHub—elegan, realistis, dan
-        hidup sepanjang malam.
-      </p>
-      <div class="cta-row">
-        <a class="btn-join" href="https://www.roblox.com.ss/games/139745773615455/Untitled-Cons-Game-NEW?privateServerLinkCode=74879140811837893599703302162489" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          Join Server
-        </a>
-        <a class="btn-ghost" href="#video">Tonton Video</a>
-      </div>
-    </div>
-
-    <div class="video-card" id="video">
-      <div class="video-badge"><span class="live-dot"></span> Live Preview</div>
-      <video src="https://files.catbox.moe/85r19b.mp4" autoplay muted loop playsinline preload="auto"></video>
-    </div>
-  </section>
-
-  <section class="stats">
-    <div class="stat"><div class="num">1,000</div><div class="lbl">Pemain Aktif</div></div>
-    <div class="stat"><div class="num">24/7</div><div class="lbl">Server Online</div></div>
-    <div class="stat"><div class="num">99.9%</div><div class="lbl">Uptime</div></div>
-    <div class="stat"><div class="num">2089</div><div class="lbl">Edisi Pantai Malam</div></div>
-  </section>
-
-  <div class="section-title" id="players">
-    <h3>Pemain Aktif</h3>
-    <span>Diperbarui secara langsung</span>
+<div id="loader">
+  <img class="loader-image"
+  src="https://files.catbox.moe/smqex9.jpeg"
+  onerror="this.style.display='none'">
+  <div class="loader-title">TOKITO</div>
+  <div class="loader-sub">INITIALIZING GAME WORLD...</div>
+  <div class="loader-bar">
+    <div class="loader-progress"></div>
   </div>
-  <div class="players" id="playerGrid"></div>
-
-  <footer>
-    <div>© 2089 Clarissa Beach Condo — Condo MapHub Live</div>
-    <div>Server: <a href="https://www.roblox.com.ss/games/139745773615455/Untitled-Cons-Game-NEW?privateServerLinkCode=74879140811837893599703302162489" target="_blank" rel="noopener">condoservers.com</a></div>
-  </footer>
-
 </div>
+
+<div id="particles"></div>
+
+<nav>
+  <div class="logo">CASUAL <span>—</span> CONDO MAPS TOKITO X JACO</div>
+  <div class="nav-status">
+    <span class="dot"></span>
+    SYSTEM ONLINE
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">✦ NEXT GENERATION GAME EXPERIENCE</div>
+
+  <h1>
+    EXPLORE<br>
+    <span class="gradient typing" id="typing">GAME MAPS</span>
+  </h1>
+
+  <p class="hero-desc">
+    Welcome to Casual Condo Maps. Explore exciting Roblox experiences,
+    discover new worlds and enjoy your next gaming adventure.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#games" class="btn btn-primary">EXPLORE GAMES ↗</a>
+    <a href="#featured" class="btn btn-secondary">WATCH FEATURED</a>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <strong>1M+</strong>
+    <small>TOTAL VISITS</small>
+  </div>
+  <div class="stat">
+    <strong id="online">10,000</strong>
+    <small>ONLINE DISPLAY</small>
+  </div>
+  <div class="stat">
+    <strong>17K</strong>
+    <small>TOP DONATE · ROBUX</small>
+  </div>
+</section>
+
+<section class="section" id="featured">
+  <div class="section-heading">
+    <small>01 / FEATURED CONTENT</small>
+    <h2>Featured Experience</h2>
+  </div>
+
+  <div class="video-box">
+    <div class="video-label">
+      <span style="color:#4ade80">●</span> FEATURED VIDEO
+    </div>
+
+    <video
+      id="heroVideo"
+      src="https://files.catbox.moe/t9h3rj.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      controls
+      preload="auto">
+    </video>
+
+    <div class="video-bottom">
+      <div>
+        <h3>CASUAL GAME WORLD</h3>
+        <p>Discover your next adventure.</p>
+      </div>
+      <a class="btn btn-primary"
+         href="https://www.roblox.com/games/"
+         target="_blank"
+         rel="noopener noreferrer">
+         JOIN NOW ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="section-heading">
+    <small>02 / GAME COLLECTION</small>
+    <h2>Explore Maps</h2>
+    <p style="color:#9997b5;font-size:11px;margin-top:10px">
+      Choose an experience and explore the Roblox universe.
+    </p>
+  </div>
+
+  <div class="game-grid" id="gameGrid"></div>
+</section>
+
+<section class="donate">
+  <div class="donate-inner">
+    <div>
+      <small>✦ COMMUNITY LEADERBOARD</small>
+      <h2>TOP DONATE PLAYER</h2>
+      <p style="color:#aaa5c4;font-size:10px;margin-top:8px">
+        Display statistic · Demo
+      </p>
+    </div>
+    <strong>17K R$</strong>
+  </div>
+</section>
+
+<footer>
+  <b>CASUAL — CONDO MAPS</b><br>
+  NEXT GENERATION GAME EXPERIENCE<br>
+  © 2026 CASUAL SYSTEM. ALL RIGHTS RESERVED.
+  <br>
+  <span style="font-size:9px">
+    Player and visit numbers are simulated demo values, not live Roblox data.
+  </span>
+</footer>
 
 <script>
-/* STARFIELD */
-function makeStars(el,count,size,opacity){
-  const shadows=[];
-  for(let i=0;i<count;i++){
-    const x=Math.floor(Math.random()*2000);
-    const y=Math.floor(Math.random()*2000);
-    const o=(Math.random()*opacity+0.2).toFixed(2);
-    shadows.push(`${x}px ${y}px 0 ${size}px rgba(255,255,255,${o})`);
+// LOADING SCREEN
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+    document.getElementById("heroVideo").play().catch(()=>{});
+  }, 2300);
+});
+
+// BACKGROUND PARTICLES
+const particles = document.getElementById("particles");
+
+for(let i=0;i<55;i++){
+  const p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.top=Math.random()*100+"%";
+  p.style.animationDelay=Math.random()*6+"s";
+  p.style.animationDuration=(4+Math.random()*7)+"s";
+  particles.appendChild(p);
+}
+
+// TYPING ANIMATION
+const words=["GAME MAPS","NEW WORLDS","EXPLORE NOW","CASUAL WORLD"];
+let wordIndex=0;
+let charIndex=0;
+let deleting=false;
+
+function typingEffect(){
+  const el=document.getElementById("typing");
+  const word=words[wordIndex];
+
+  el.textContent=word.substring(0,charIndex);
+
+  if(!deleting){
+    charIndex++;
+    if(charIndex>word.length){
+      deleting=true;
+      setTimeout(typingEffect,1200);
+      return;
+    }
+  }else{
+    charIndex--;
+    if(charIndex<0){
+      deleting=false;
+      charIndex=0;
+      wordIndex=(wordIndex+1)%words.length;
+    }
   }
-  el.style.boxShadow=shadows.join(',');
-  el.style.width='1px';el.style.height='1px';el.style.borderRadius='50%';
+
+  setTimeout(typingEffect,deleting?45:90);
 }
-makeStars(document.getElementById('stars'),700,0.6,0.9);
-makeStars(document.getElementById('stars2'),300,1,0.8);
-makeStars(document.getElementById('stars3'),120,1.4,0.7);
+typingEffect();
 
-/* PLAYER LIST */
-const names=['NovaStar','LunaVoid','SkyWalker','Aether','Orbit','PixelPaw','Midnight','Sora','Hikari','Yuki','Rin','Kuro','Shiro','Mika','Rei','Aoi','Haru','Nao','Sakura','Kaze','Tsuki','Hoshi','Mori','Ryu','Ken','Yui','Nyx','Vega','Orion','Lyra'];
-const colors=[['#a8bcff','#e6ecff'],['#ffc2e8','#ff9ede'],['#8a5cff','#c9b3ff'],['#6ee7a8','#a8ffd0'],['#ffd28a','#ffb36e'],['#9fd0ff','#d6ecff']];
+// GAME DATA
+// Semua tombol menggunakan halaman resmi Roblox Discover.
+// Ganti alamatnya hanya dengan link pengalaman resmi yang aman.
 
-const grid=document.getElementById('playerGrid');
-const SHOW=60;
+const games=[
+  {
+    name:"Mystery World",
+    desc:"Discover a mysterious world and explore new places.",
+    max:25,
+    min:1,
+    players:8,
+    visits:12540
+  },
+  {
+    name:"Fantasy Adventure",
+    desc:"Explore a colorful fantasy adventure.",
+    max:25,
+    min:1,
+    players:14,
+    visits:24890
+  },
+  {
+    name:"Neko World",
+    desc:"Explore a friendly world full of surprises.",
+    max:15,
+    min:1,
+    players:6,
+    visits:18760
+  },
+  {
+    name:"Sky Tower",
+    desc:"Challenge yourself in an exciting tower map.",
+    max:25,
+    min:1,
+    players:18,
+    visits:35900
+  },
+  {
+    name:"Adventure Zone",
+    desc:"Find new places and enjoy your adventure.",
+    max:15,
+    min:1,
+    players:4,
+    visits:9200
+  },
+  {
+    name:"AI Discovery",
+    desc:"Discover a new interactive experience.",
+    max:25,
+    min:1,
+    players:11,
+    visits:41900
+  }
+];
 
-function randName(i){return names[i%names.length]+'_'+(100+(i*37)%900);}
-function randColor(){return colors[Math.floor(Math.random()*colors.length)];}
+const grid=document.getElementById("gameGrid");
 
-for(let i=0;i<SHOW;i++){
-  const c=randColor();
-  const p=document.createElement('div');
-  p.className='player';
-  p.innerHTML=`
-    <div class="avatar" style="--c1:${c[0]};--c2:${c[1]}">${randName(i)[0]}</div>
-    <div class="p-info">
-      <div class="p-name">${randName(i)}</div>
-      <div class="p-status"><span class="dot"></span>Online</div>
-    </div>`;
-  grid.appendChild(p);
+function formatNumber(n){
+  return Math.round(n).toLocaleString("en-US");
 }
 
-setInterval(()=>{
-  const items=grid.querySelectorAll('.player');
-  const it=items[Math.floor(Math.random()*items.length)];
-  if(it){it.style.borderColor='rgba(170,190,255,.45)';setTimeout(()=>it.style.borderColor='',700);}
-},1800);
+function renderGames(){
+  grid.innerHTML="";
+
+  games.forEach((game,index)=>{
+    const percent=(game.players/game.max)*100;
+
+    const card=document.createElement("article");
+    card.className="game-card";
+
+    card.innerHTML=`
+      <div class="game-preview">
+        <video
+          src="https://files.catbox.moe/070lab.mp4"
+          autoplay muted loop playsinline preload="none">
+        </video>
+        <div class="game-number">MAP 0${index+1}</div>
+      </div>
+
+      <div class="game-info">
+        <h3>${game.name}</h3>
+        <p>${game.desc}</p>
+
+        <div class="game-status">
+          <span>PLAYER ONLINE</span>
+          <span>
+            <b class="player-count">${game.players}</b> / ${game.max}
+          </span>
+        </div>
+
+        <div class="player-bar">
+          <div class="player-fill" style="width:${percent}%"></div>
+        </div>
+
+        <div class="game-counts">
+          <span>👁 <span class="visit-count">${formatNumber(game.visits)}</span> visits</span>
+          <span>MAX ${game.max} PLAYERS</span>
+        </div>
+
+        <a class="join-game"
+           href="https://www.roblox.com/games/"
+           target="_blank"
+           rel="noopener noreferrer">
+           JOIN GAME ↗
+        </a>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+}
+
+renderGames();
+
+// SIMULASI PLAYER DAN VISIT NAIK TURUN
+function updateGames(){
+  document.querySelectorAll(".game-card").forEach((card,index)=>{
+    const game=games[index];
+
+    // Player berubah secara acak
+    const change=Math.floor(Math.random()*9)-4;
+
+    game.players+=change;
+
+    if(game.players>game.max) game.players=game.max;
+    if(game.players<game.min) game.players=game.min;
+
+    // Visit bertambah secara acak
+    const visitChange=Math.floor(Math.random()*11);
+    game.visits+=visitChange;
+
+    card.querySelector(".player-count").textContent=game.players;
+    card.querySelector(".visit-count").textContent=formatNumber(game.visits);
+    card.querySelector(".player-fill").style.width=
+      (game.players/game.max*100)+"%";
+  });
+
+  // Online display simulasi
+  const online=document.getElementById("online");
+  let value=Number(online.textContent.replace(/,/g,""));
+  value+=Math.floor(Math.random()*17)-8;
+  online.textContent=formatNumber(Math.max(1,value));
+}
+
+setInterval(updateGames,3500);
+
+// CLICK EFFECT CONDO
+const clickWords=["CONDO ✦","HMPhhh!","CASUAL!","EXPLORE!","✦ MAPS"];
+
+document.addEventListener("click",function(e){
+  if(e.target.closest("a,button")) return;
+
+  const text=document.createElement("div");
+  text.className="click-text";
+  text.textContent=clickWords[
+    Math.floor(Math.random()*clickWords.length)
+  ];
+
+  text.style.left=e.clientX+"px";
+  text.style.top=e.clientY+"px";
+
+  document.body.appendChild(text);
+
+  setTimeout(()=>text.remove(),950);
+});
+
+// VIDEO FALLBACK
+const video=document.getElementById("heroVideo");
+
+video.addEventListener("error",()=>{
+  video.poster="https://files.catbox.moe/smqex9.jpeg";
+});
 </script>
+
 </body>
-</html>
+                                 </html>
+   
